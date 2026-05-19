@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>슬기로운 교직생활 : 10개월의 기록</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Noto+Sans+KR:wght@400;700&family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #c49bff;
+            --primary-dark: #9b6fe8;
+            --secondary: #d4ff7a;
+            --accent: #ff9f6b;
+            --pink: #ffb8d9;
+            --bg: #fff9f2;
+            --text: #4a3f55;
+            --gray: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #ffe8f5 0%, #e8f4ff 45%, #fff5e0 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        #app {
+            width: 1100px;
+            min-height: 780px;
+            background: var(--bg);
+            border-radius: 44px;
+            box-shadow: 0 20px 0 #f0d4ff, 0 28px 60px rgba(155, 111, 232, 0.18);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 5px solid #fff;
+        }
+
+        #app::before, #app::after {
+            content: '✨';
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.85;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        #app::before { top: 18px; left: 28px; }
+        #app::after { content: '🌟'; top: 22px; right: 32px; animation-delay: 1.2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+
+        .cute-title { font-family: 'Jua', 'Gaegu', cursive; }
+        .subtitle-cute {
+            text-align: center;
+            font-size: 20px;
+            color: #7c6b8a;
+            font-weight: 700;
+            background: #fff;
+            display: inline-block;
+            align-self: center;
+            padding: 8px 22px;
+            border-radius: 999px;
+            border: 3px dashed var(--pink);
+            margin: 0 auto 8px;
+        }
+
+        .screen {
+            flex: 1;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden { display: none !important; }
+
+        /* 타이포그래피 */
+        h1 { font-family: 'Jua', 'Gaegu', cursive; font-size: 55px; color: var(--primary-dark); text-align: center; margin: 10px 0; text-shadow: 2px 2px 0 #fff; }
+        h2 { font-family: 'Jua', 'Gaegu', cursive; font-size: 40px; color: var(--accent); margin: 0 0 12px 0; }
+
+        /* 1단계: 쇼핑몰 */
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 20px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .budget-status {
+            background: linear-gradient(90deg, var(--primary), #e8b4ff);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: 700;
+            align-self: flex-start;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 0 var(--primary-dark);
+            font-family: 'Jua', sans-serif;
+        }
+
+        .budget-status .coin { margin-right: 6px; }
+
+        .shop-hint {
+            margin: 0 0 14px 0;
+            color: #8b7a9e;
+            font-size: 15px;
+            line-height: 1.5;
+            background: #fff;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 2px solid #f3e8ff;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .item-card {
+            background: #fff;
+            border: 3px solid #f0e6ff;
+            border-radius: 22px;
+            padding: 12px 10px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .item-card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--primary); box-shadow: 0 8px 20px rgba(196, 155, 255, 0.25); }
+        .item-card.selected {
+            background: linear-gradient(180deg, #f3ffe0 0%, #fff 100%);
+            border-color: var(--primary-dark);
+            animation: wiggle 0.4s ease;
+        }
+
+        .item-card .item-id {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            width: 26px;
+            height: 26px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 26px;
+            font-family: 'Jua', sans-serif;
+        }
+
+        .item-card .emoji { font-size: 32px; display: block; margin: 8px 0 4px; }
+        .item-card .name { font-weight: 700; font-size: 13px; display: block; margin-bottom: 4px; color: var(--text); line-height: 1.3; }
+        .item-card .price { font-size: 13px; color: var(--primary-dark); font-weight: 800; font-family: 'Jua', sans-serif; }
+        .item-card .cat-tag {
+            display: inline-block;
+            font-size: 10px;
+            background: #f8f0ff;
+            color: #9b6fe8;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-top: 4px;
+        }
+
+        /* 장바구니 (워크시트 스타일) */
+        .cart-panel {
+            background: #fff;
+            border: 4px dashed var(--pink);
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            max-height: 100%;
+        }
+
+        .cart-panel h3 {
+            font-family: 'Jua', cursive;
+            font-size: 22px;
+            color: var(--primary-dark);
+            margin: 0 0 12px 0;
+            text-align: center;
+        }
+
+        .cart-table-wrap {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 120px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .cart-table th {
+            background: #fdf4ff;
+            color: var(--primary-dark);
+            padding: 8px 4px;
+            font-family: 'Jua', sans-serif;
+            font-weight: 400;
+            border-radius: 8px;
+        }
+
+        .cart-table td {
+            padding: 8px 4px;
+            border-bottom: 2px dotted #f3e8ff;
+            vertical-align: middle;
+        }
+
+        .cart-table .col-id { width: 32px; text-align: center; font-weight: 800; color: var(--accent); font-family: 'Jua', sans-serif; }
+        .cart-table .col-price { width: 48px; text-align: center; white-space: nowrap; font-weight: 700; color: #7c6b8a; }
+
+        .reason-input {
+            width: 100%;
+            border: 2px solid #f3e8ff;
+            border-radius: 12px;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-family: inherit;
+            background: #fffbfe;
+        }
+        .reason-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #b8a9c9;
+            font-size: 14px;
+            padding: 24px 8px;
+            line-height: 1.6;
+        }
+
+        .cart-total-box {
+            margin-top: 12px;
+            padding: 14px;
+            background: linear-gradient(135deg, #fff5e0, #f3ffe8);
+            border-radius: 18px;
+            text-align: center;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 0 #ffe0f5;
+        }
+
+        .cart-total-box .label { font-size: 14px; color: #8b7a9e; font-weight: 700; }
+        .cart-total-box .total {
+            font-family: 'Jua', cursive;
+            font-size: 28px;
+            color: var(--primary-dark);
+            margin-top: 4px;
+        }
+        .cart-total-box .limit { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+
+        /* 2단계: 교직 인생 게임판 */
+        .sc-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent), #ffb347);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-family: 'Jua', sans-serif;
+            box-shadow: 0 4px 0 #e88a4a;
+        }
+        .scenario-card {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0 #f3e8ff;
+            border: 3px dashed var(--primary);
+        }
+
+        .choices-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .choice-box {
+            background: white;
+            border: 3px solid #e2e8f0;
+            padding: 22px;
+            border-radius: 22px;
+            font-size: 17px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .choice-box:not(.locked):hover { border-color: var(--primary); background: #fdf4ff; transform: translateY(-2px); }
+        
+        .choice-box.special { border-color: #d8b4fe; background: #faf5ff; }
+        .choice-box.locked { background: #f1f5f9; border-color: #cbd5e1; color: var(--gray); cursor: not-allowed; }
+        .choice-box .lock-icon { font-size: 24px; color: #ef4444; margin-bottom: 8px; }
+        .choice-box .req-tag { font-size: 12px; font-weight: bold; color: #ef4444; margin-top: 5px; }
+
+        /* 3단계: 리포트 결과창 */
+        #final-report {
+            background: white;
+            border: 8px solid var(--primary);
+            border-radius: 32px;
+            padding: 35px;
+        }
+        .stat-bar-group { margin: 15px 0; }
+        .bar-outer { background: #eee; height: 22px; border-radius: 15px; overflow: hidden; margin-top: 5px; }
+        .bar-inner { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 1s ease; }
+        .log-container { max-height: 250px; overflow-y: auto; background: #f8fafc; padding: 20px; border-radius: 20px; font-size: 14px; border: 1px solid #e2e8f0; line-height: 1.6; }
+
+        /* 멘토 피드백 스타일 디자인 고도화 */
+        .feedback-box {
+            background: #fffdf4;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 6px solid var(--accent);
+        }
+        .feedback-box h5 { margin: 0 0 8px 0; font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+        .feedback-text { font-size: 15px; line-height: 1.6; color: #475569; margin-bottom: 10px; }
+
+        .btn-action {
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--primary-dark);
+            margin: 16px auto 0 auto;
+            display: block;
+            font-family: 'Jua', sans-serif;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-action:hover { transform: translateY(-2px); }
+        .btn-action:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--primary-dark); }
+
+        .btn-accent {
+            background: linear-gradient(180deg, var(--accent) 0%, #e88a4a 100%);
+            box-shadow: 0 6px 0 #d97a3a;
+        }
+        .btn-accent:active { box-shadow: 0 2px 0 #d97a3a; }
+
+        .intro-deco {
+            text-align: center;
+            font-size: 42px;
+            letter-spacing: 12px;
+            margin-bottom: 8px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        .inventory-recap {
+            background: #f8f0ff;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border: 3px solid #fff;
+        }
+        .inventory-recap h4 {
+            font-family: 'Jua', cursive;
+            color: var(--primary-dark);
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+        .inventory-recap li {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #5c4d6b;
+        }
+        .inventory-recap .reason-quote {
+            color: #9b6fe8;
+            font-style: italic;
+        }
+
+        #screen-shop { padding: 32px 36px; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div id="screen-intro" class="screen">
+        <div class="intro-deco">🎒✏️🌈</div>
+        <h1 class="cute-title" style="font-size: 62px; margin-top: 40px;">슬기로운 교직생활<br>10개월 체험 놀이</h1>
+        <p class="subtitle-cute">예비 초등 선생님, 우리 반 40만 원으로 뭘 살까요?</p>
+        <p style="text-align: center; font-size: 18px; color: #8b7a9e; margin-top: 16px;">아이템 고르고 → 이유 쓰고 → 1년 시뮬 돌려보기!</p>
+        <button class="btn-action" onclick="showScreen('screen-shop')">쇼핑하러 가기 🛒</button>
+    </div>
+
+    <div id="screen-shop" class="screen hidden">
+        <h2>🛍️ 미래 교사 쇼핑몰</h2>
+        <div class="shop-layout">
+            <div class="shop-main">
+                <div class="budget-status"><span class="coin">🪙</span>남은 예산: <span id="budget-txt">400,000</span>원</div>
+                <p class="shop-hint">💡 카드를 눌러 담아보세요! (한도 <strong>40만 원</strong>) · 오른쪽에 <strong>이유</strong>도 적어주면 워크시트 완성!</p>
+                <div class="shop-grid" id="shop-grid"></div>
+            </div>
+            <div class="cart-panel">
+                <h3>📝 사고 싶은 물품</h3>
+                <div class="cart-table-wrap">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th class="col-id">품목</th>
+                                <th>이름</th>
+                                <th class="col-price">가격</th>
+                                <th>이유 ✏️</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-body"></tbody>
+                    </table>
+                    <p id="cart-empty" class="cart-empty">아직 담은 게 없어요!<br>왼쪽에서 골라주세요 🐣</p>
+                </div>
+                <div class="cart-total-box">
+                    <div class="label">총 금액</div>
+                    <div class="total"><span id="cart-total-man">0</span>만 원</div>
+                    <div class="limit">(<span id="cart-total">0</span>원 / 400,000원)</div>
+                </div>
+            </div>
+        </div>
+        <button class="btn-action" onclick="startSimulation()">장바구니 잠그고 출발! 🚀</button>
+    </div>
+
+    <div id="screen-game" class="screen hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div class="sc-badge" id="game-month">3월 학기 초</div>
+            <div style="font-weight: bold; font-size: 16px; color: var(--primary);" id="realtime-stat">멘탈: 100 | 전문성: 50</div>
+        </div>
+        <div class="scenario-card">
+            <h3 id="game-title" style="margin-top: 0; color: var(--primary); font-size: 26px;">상황</h3>
+            <p id="game-desc" style="font-size: 18px; color: #475569;"></p>
+        </div>
+        <div class="choices-wrapper" id="choices-grid"></div>
+    </div>
+
+    <div id="screen-result" class="screen hidden">
+        <div id="final-report">
+            <h2 class="cute-title" style="text-align: center; margin-bottom: 5px; font-size: 45px;">🎀 나의 10개월 결과 리포트</h2>
+            <p style="text-align: center; font-size: 16px; color: #8b7a9e; margin-bottom: 20px;">고른 물품과 이유, 그리고 1년의 선택이 만든 나만의 교사 이야기</p>
+
+            <div class="inventory-recap" id="inventory-recap"></div>
+
+            <div style="display: flex; gap: 30px;">
+                <div style="flex: 1.1;">
+                    <h4 style="margin: 0 0 10px 0; color: var(--navy);"><i class="fa-solid fa-book-open"></i> 10개월의 운영 로그</h4>
+                    <div class="log-container" id="log-display"></div>
+                </div>
+                <div style="flex: 0.9; display: flex; flex-direction: column; gap: 15px;">
+                    <div style="background: #fffdf9; padding: 20px; border-radius: 24px; border: 2px dashed #e2e8f0;">
+                        <h4 style="margin: 0 0 15px 0;"><i class="fa-solid fa-chart-simple"></i> 최종 교사 능력치</h4>
+                        <div class="stat-bar-group">
+                            수업 전문성 <div class="bar-outer"><div id="b-expert" class="bar-inner"></div></div>
+                        </div>
+                        <div class="stat-bar-group">
+                            교실 평화도 <div class="bar-outer"><div id="b-harmony" class="bar-inner"></div></div>
+                        </div>
+                        <div class="stat-bar-group">
+                            내면의 멘탈(HP) <div class="bar-outer"><div id="b-mental" class="bar-inner"></div></div>
+                        </div>
+                    </div>
+                    <div id="archetype-title-box" style="text-align: center; padding: 15px; background: var(--secondary); border-radius: 15px; font-weight: bold; font-size: 20px; color: #3b5300;"></div>
+                </div>
+            </div>
+
+            <div class="feedback-box">
+                <h5 id="fb-type-title"><i class="fa-solid fa-lightbulb"></i> 선배 교사의 성장 가이드</h5>
+                <div class="feedback-text" id="fb-desc"></div>
+                <div class="feedback-text" id="fb-cheer" style="font-weight: bold; color: var(--primary);"></div>
+                <div class="feedback-text" id="fb-advice" style="border-top: 1px dashed #e2e8f0; padding-top: 8px; margin-top: 8px; font-style: italic;"></div>
+            </div>
+        </div>
+        <button class="btn-action btn-accent" onclick="downloadPng()">결과 카드 저장하기 📸</button>
+    </div>
+</div>
+
+<script>
+    const shopItems = [
+        { id: 'A', name: '에듀테크 1년 구독권', price: 70000, emoji: '💻', cat: '디지털' },
+        { id: 'B', name: '삼각대 & 마이크', price: 50000, emoji: '🎥', cat: '디지털' },
+        { id: 'C', name: '무선 프리젠터', price: 40000, emoji: '🎯', cat: '디지털' },
+        { id: 'D', name: '보드게임 5종', price: 100000, emoji: '🎲', cat: '관계·정서' },
+        { id: 'E', name: '홈파티 세트', price: 50000, emoji: '🎉', cat: '관계·정서' },
+        { id: 'F', name: '학급 문고 세트', price: 120000, emoji: '📚', cat: '관계·정서' },
+        { id: 'G', name: '간식 보물상자', price: 80000, emoji: '🍪', cat: '보상·동기' },
+        { id: 'H', name: '칭찬 도장 세트', price: 40000, emoji: '💯', cat: '보상·동기' },
+        { id: 'I', name: '학급 화폐 패키지', price: 30000, emoji: '🪙', cat: '보상·동기' },
+        { id: 'J', name: '정리함 & 라벨기', price: 90000, emoji: '✨', cat: '환경·시스템' },
+        { id: 'K', name: '감성 조명 & 패브릭', price: 60000, emoji: '💡', cat: '환경·시스템' },
+        { id: 'L', name: '화이트보드 세트', price: 100000, emoji: '📋', cat: '환경·시스템' }
+    ];
+
+    const timeline = [
+        {
+            month: "3월 학기 초", title: "휑한 교실 분위기와 학생들의 탐색전",
+            desc: "새 학기 첫 주, 텅 빈 교실 뒷판을 보고 아이들이 눈치를 보며 긴장해 있습니다. 어떻게 환경과 기선을 제압하시겠습니까?",
+            choices: [
+                { isSpecial: false, txt: "🔊 말과 잔소리로 엄격하게 질서 잡기 (맨몸)", res: "초반 기선제압에는 성공했으나 아이들이 마음을 닫고 교실이 다소 삭막해집니다. (평화-10, 멘탈-5)" },
+                { isSpecial: false, txt: "🤝 친근한 말재주로 아이스브레이킹 하기 (맨몸)", res: "일부 외향적인 아이들과는 친해졌으나 전체적인 학급 통제력이 떨어져 어수선해집니다. (전문성-10)" },
+                { isSpecial: true, req: 'J', txt: "✨ [라벨기] 투명 정리함에 깔끔하게 규칙 라벨링하기", res: "라벨기 버프 발동! 첫날부터 물건 위치가 완벽히 통제되어 교실 내 불필요한 마찰이 사라집니다. (전문성+15)" },
+                { isSpecial: true, req: 'K', txt: "💡 [감성 조명] 교실 뒤편을 감성 북카페 스타일로 꾸미기", res: "조명 버프 발동! 등교하자마자 예쁜 교실 디자인을 보고 아이들의 정서가 순식간에 편안해집니다. (평화+20)" }
+            ]
+        },
+        {
+            month: "5월 가정의 달", title: "공포의 학부모 총회 및 대면 상담",
+            desc: "학부모님들이 교실로 찾아옵니다. '우리 애가 적응은 잘 하나요?'라는 질문에 데이터로 답변하시겠습니까?",
+            choices: [
+                { isSpecial: false, txt: "💬 평소 기억에만 의존해서 좋게좋게 상담하기 (맨몸)", res: "막연한 상담 내용에 학부모가 '선생님이 우리 애를 잘 안 보시나?'라며 의구심을 가집니다. (멘탈-15)" },
+                { isSpecial: false, txt: "📖 교과서 진도표와 원론적인 얘기만 하기 (맨몸)", res: "형식적인 답변에 학부모가 실망하며 상담이 일찍 끝납니다. (평화-10)" },
+                { isSpecial: true, req: 'A', txt: "💻 [에듀테크] 패들렛에 누적된 개인별 학습 포트폴리오 스크린 제공", res: "에듀테크 버프 발동! 데이터 기반의 압도적인 전문성 제시에 학부모님들이 신뢰의 감탄을 터뜨립니다. (전문성+25)" }
+            ]
+        },
+        {
+            month: "6월 여름의 시작", title: "쉬는 시간 복도 질주 및 사소한 갈등 폭발",
+            desc: "날이 더워지자 복도에서 장난치다 부딪혀 싸우는 아이들이 급증합니다. 평화 지수를 어떻게 올리시겠습니까?",
+            choices: [
+                { isSpecial: false, txt: "✍️ 둘 다 교무실로 불러 엄하게 반성문 쓰게 하기 (맨몸)", res: "강제 진압은 되었으나 아이들 마음속 앙금이 남아 교실 내 음성적 따돌림으로 번집니다. (평화-20)" },
+                { isSpecial: false, txt: "🗣 '사이좋게 지내라' 하고 타이르며 대충 넘어가기 (맨몸)", res: "근본적 해결이 안 되어 다음 날 똑같은 문제로 또 싸우며 교사가 지쳐갑니다. (멘탈-20)" },
+                { isSpecial: true, req: 'D', txt: "🎲 [보드게임] 교실 뒤편에 점심시간 한정 보드게임 리그 개최", res: "보드게임 버프 발동! 복도에서 날뛰던 에너지가 테이블 위 건전한 협동과 규칙 준수로 승화됩니다. (평화+25)" },
+                { isSpecial: true, req: 'F', txt: "📚 [학급 문고] 아이들이 줄 서서 보는 최신 인기 만화 전집 배치", res: "학급문고 버프 발동! 쉬는 시간마다 교실 뒷공간이 조용히 독서하는 북카페로 변모해 정서가 차분해집니다. (멘탈+20)" }
+            ]
+        },
+        {
+            month: "9월 2학기 개학", title: "대망의 학부모 및 장학사 참관 공개 수업",
+            desc: "뒤편에 장학사님과 학부모 수십 명이 지켜보고 있습니다. 긴장한 아이들이 질문을 던져도 아무도 손을 들지 않는 위기!",
+            choices: [
+                { isSpecial: false, txt: "🙋 평소 발표 잘하던 모범생 몇 명만 로봇처럼 시키기 (맨몸)", res: "수업은 이어졌으나 '소수만 참여하는 지루한 수업'이라는 장학사 평가를 받습니다. (전문성-15)" },
+                { isSpecial: false, txt: "🖥️ 교단 앞 교사용 컴퓨터에 묶여 땀 흘리며 PPT만 넘기기 (맨몸)", res: "동선이 제한되어 뒷자리 아이들이 딴짓을 하기 시작하고 수업 장악력이 붕괴됩니다. (멘탈-15)" },
+                { isSpecial: true, req: 'C', txt: "🎯 [무선 프리젠터] 교단 뒤편, 학부모 대형 사이를 유연하게 누비며 수업", res: "프리젠터 버프 발동! 컴퓨터 앞을 벗어나 아이들 눈을 맞추며 교실 전체를 장악하는 명품 동선이 나옵니다. (전문성+20)" },
+                { isSpecial: true, req: 'L', txt: "📋 [화이트보드] 말 대신 전원 1인 화이트보드 골든벨식 소통 유도", res: "화이트보드 버프 발동! 목소리 큰 애들만 하는 수업이 아닌, 100% 전원이 생각을 들어 올리는 감동적인 연출 성공. (전문성+30)" }
+            ]
+        },
+        {
+            month: "11월 겨울 초입", title: "학기 말 아이들의 무기력증과 권태기",
+            desc: "겨울이 다가오고 교과서 진도도 끝나가자 아이들이 엎드려 자거나 멍하니 시간을 보냅니다. 동기부여 치트키는?",
+            choices: [
+                { isSpecial: false, txt: "📝 매일매일 단원평가와 받아쓰기 시험을 보며 압박하기 (맨몸)", res: "학습 억제력은 생겼으나 아이들의 피로감과 스트레스가 극에 달해 반발심이 생깁니다. (평화-20)" },
+                { isSpecial: false, txt: "🎬 진도 다 끝났으니 교실 하루 종일 영화만 틀어주기 (맨몸)", res: "시간은 편하게 때웠으나 교실이 완전히 통제 불능 상태로 변해 해이해집니다. (전문성-20)" },
+                { isSpecial: true, req: 'I', txt: "🪙 [학급 화폐] 1년간 모은 포인트 총결산 '자치 가치관 경매 시장' 개최", res: "학급화폐 버프 발동! 자치 퀴즈와 경매 시스템으로 교실에 엄청난 활력과 경제 교육 효과가 몰아칩니다. (평화+25, 전문성+15)" },
+                { isSpecial: true, req: 'H', txt: "💯 [칭찬 도장] 선생님 얼굴이 박힌 최종 도장판 완성자 시상식", res: "칭찬도장 버프 발동! 사소한 과제라도 제출해서 도장을 채우려는 마지막 열정이 교실을 뒤흔듭니다. (전문성+20)" }
+            ]
+        },
+        {
+            month: "2월 학년 말", title: "어느덧 찾아온 눈물의 종업식과 이별",
+            desc: "드디어 6학년 과정의 마지막 날. 아이들에게 평생 기억에 남을 마지막 추억의 이정표를 어떻게 남겨주시겠습니까?",
+            choices: [
+                { isSpecial: false, txt: "🧹 교실 대청소 싹 시키고 통지표 나눠준 뒤 쿨하게 안녕하기 (맨몸)", res: "너무 현실적이고 비즈니스적인 마무리여서 아이들이 허탈하게 교실을 빠져나갑니다. (평화-5)" },
+                { isSpecial: true, req: 'E', txt: "🎉 [홈파티 세트] 가랜드와 파티 용품으로 꾸민 따뜻한 우리 반 축제", res: "홈파티 버프 발동! 따뜻하고 아기자기한 교실 분위기 속에서 1년의 소중함을 되새기며 완벽한 마무리를 합니다. (평화+30)" }
+            ]
+        }
+    ];
+
+    // --- 교사상 심화 코멘트 사전 데이터 (1안 반영 완료) ---
+    const archetypeDetails = {
+        expert: {
+            title: "🏆 테크와 혁신의 선두주자 미래교사",
+            desc: "에듀테크와 스마트 교구를 적극적으로 활용하여 시공간을 넘나드는 혁신적인 수업 환경을 디자인하는 선생님입니다.",
+            cheer: "💌 AI 시대를 이끌어갈 준비된 미래 교사입니다! 선생님의 트렌디하고 스마트한 수업은 아이들에게 매일 새로운 설렘을 선물할 거예요.",
+            advice: "🛠️ 발전적 피드백: 화려한 기술 뒤에 숨겨진 아날로그적 교감(아이들의 미세한 눈빛 변화, 따뜻한 말 한마디)을 한 스푼만 더 얹어보세요. 기술이 따뜻한 감성을 만날 때 교육적 시너지는 배가됩니다."
+        },
+        harmony: {
+            title: "❤️ 정서 공동체를 구축한 다정한 멘토쌤",
+            desc: "규칙이나 진도보다 아이들의 심리적 안전감, 끈끈한 유대감, 그리고 '머물고 싶은 교실 공간'을 만드는 것을 최우선 가치로 두는 선생님입니다.",
+            cheer: "💌 아이들이 매일 아침 학교에 오고 싶게 만드는 마법 같은 힘을 가졌군요! 선생님 교실에서 아이들은 치유와 회복을 경험합니다.",
+            advice: "🛠️ 발전적 피드백: 아이들과 너무 친구처럼 지내다 보면, 학기 말에 학급의 공적인 규칙이나 질서가 흔들릴 수 있어요. '단호함'이라는 든든한 울타리 안에서 다정함을 꽃피울 때 교실이 더욱 평화로워집니다."
+        },
+        pioneer: {
+            title: "💫 경험주의 개척가형 미래 교사",
+            desc: "이론이나 정형화된 틀에 갇히기보다, 교실이라는 생생한 현장에서 학생들과 온몸으로 부딪치며 자신만의 답을 찾아가는 '액션파' 선생님입니다.",
+            cheer: "💌 교과서에는 없는 진짜 현장의 지혜를 온몸으로 흡수하고 계시군요! 선생님이 흘린 땀방울만큼 교실은 더 생동감 넘치는 공간이 될 거예요. 맨땅에서 꽃을 피워내는 선생님의 개척 정신을 응원합니다.",
+            advice: "🛠️ 발전적 피드백: 경험을 통해 배우는 것만큼 확실한 성장은 없습니다. 다만, 가끔은 혼자 모든 짐을 지려 하지 말고 주변 선배나 동료들의 검증된 교구(아이템)들을 슬쩍 컨닝해 보세요. 든든한 무기가 더해진다면 선생님의 개척 속도가 훨씬 빨라질 거예요."
+        },
+        master: {
+            title: "🌟 균형 잡힌 학급경영 마스터 교사",
+            desc: "수업 전문성, 학생들과의 정서적 관계 맺기, 그리고 교실의 효율적인 시스템(질서)을 어느 한쪽에 치우치지 않고 골고루 챙긴 안정적인 선생님입니다.",
+            cheer: "💌 첫해부터 자원을 이렇게 효율적으로 배분하다니, 이미 베테랑의 자질을 갖추셨네요! 안정적인 학급 경영 덕분에 아이들도 큰 불안 없이 편안하게 성장할 수 있습니다.",
+            advice: "🛠️ 발전적 피드백: 완벽한 균형을 잡으려다 보면, 가끔은 선생님만의 독창적인 '칼라'나 과감한 시도가 묻힐 수 있어요. 가끔은 틀을 깨고 선생님이 진짜 좋아하는 분야에 과감하게 올인해 보는 실험을 추천합니다."
+        }
+    };
+
+    const BUDGET_MAX = 400000;
+    let currentBudget = BUDGET_MAX;
+    let myInventory = [];
+    let purchaseReasons = {};
+    let currentStep = 0;
+    let selectedLogs = [];
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function createShop() {
+        const grid = document.getElementById('shop-grid');
+        shopItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.dataset.id = item.id;
+            card.innerHTML = `
+                <span class="item-id">${item.id}</span>
+                <span class="emoji">${item.emoji}</span>
+                <span class="name">${item.name}</span>
+                <span class="price">${item.price / 10000}만원</span>
+                <span class="cat-tag">${item.cat}</span>`;
+            card.onclick = () => selectItem(item, card);
+            grid.appendChild(card);
+        });
+        updateCartSummary();
+    }
+
+    function updateCartSummary() {
+        const tbody = document.getElementById('cart-body');
+        const emptyMsg = document.getElementById('cart-empty');
+        tbody.innerHTML = '';
+
+        if (myInventory.length === 0) {
+            emptyMsg.style.display = 'block';
+            document.getElementById('cart-total').innerText = '0';
+            document.getElementById('cart-total-man').innerText = '0';
+            return;
+        }
+
+        emptyMsg.style.display = 'none';
+        let total = 0;
+
+        myInventory.forEach(id => {
+            const item = shopItems.find(i => i.id === id);
+            total += item.price;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="col-id">${id}</td>
+                <td>${item.emoji} ${item.name}</td>
+                <td class="col-price">${item.price / 10000}만</td>
+                <td></td>`;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'reason-input';
+            input.placeholder = '왜 샀어요?';
+            input.value = purchaseReasons[id] || '';
+            input.addEventListener('input', () => { purchaseReasons[id] = input.value; });
+            tr.cells[3].appendChild(input);
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('cart-total').innerText = total.toLocaleString();
+        document.getElementById('cart-total-man').innerText = total / 10000;
+    }
+
+    function selectItem(item, card) {
+        if (myInventory.includes(item.id)) {
+            myInventory = myInventory.filter(i => i !== item.id);
+            currentBudget += item.price;
+            delete purchaseReasons[item.id];
+            card.classList.remove('selected');
+        } else {
+            if (currentBudget >= item.price) {
+                myInventory.push(item.id);
+                currentBudget -= item.price;
+                card.classList.add('selected');
+            } else {
+                alert('앗! 40만 원을 넘었어요 🥲 다른 걸 빼거나 바꿔볼까요?');
+            }
+        }
+        document.getElementById('budget-txt').innerText = currentBudget.toLocaleString();
+        updateCartSummary();
+    }
+
+    function renderInventoryRecap() {
+        const box = document.getElementById('inventory-recap');
+        if (!box) return;
+        if (myInventory.length === 0) {
+            box.innerHTML = '';
+            return;
+        }
+        let html = '<h4>🎒 내가 고른 학급 물품</h4><ul>';
+        let total = 0;
+        myInventory.forEach(id => {
+            const item = shopItems.find(i => i.id === id);
+            total += item.price;
+            const reason = (purchaseReasons[id] || '').trim();
+            html += `<li><strong>${id}</strong> ${item.emoji} ${item.name} (${item.price / 10000}만원)`;
+            if (reason) html += ` — <span class="reason-quote">「${reason}」</span>`;
+            html += '</li>';
+        });
+        html += `</ul><p style="margin:8px 0 0;font-size:14px;color:#7c6b8a;">💰 총 <strong>${total / 10000}만원</strong> 사용</p>`;
+        box.innerHTML = html;
+    }
+
+    function startSimulation() {
+        if (myInventory.length === 0) return alert('최소 1개는 골라야 출발할 수 있어요! 🐣');
+        showScreen('screen-game');
+        runGameLoop();
+    }
+
+    function runGameLoop() {
+        const data = timeline[currentStep];
+        document.getElementById('game-month').innerText = data.month;
+        document.getElementById('game-title').innerText = data.title;
+        document.getElementById('game-desc').innerText = data.desc;
+        
+        let tempExp = 50, tempMen = 100;
+        selectedLogs.forEach(l => {
+            if (l.feedback.includes("전문성+")) tempExp += 20;
+            if (l.feedback.includes("전문성-")) tempExp -= 15;
+            if (l.feedback.includes("멘탈-")) tempMen -= 20;
+            if (l.feedback.includes("버프 발동")) tempMen += 10;
+        });
+        document.getElementById('realtime-stat').innerText = `멘탈(HP): ${tempMen} | 전문성: ${tempExp}`;
+        
+        const grid = document.getElementById('choices-grid');
+        grid.innerHTML = '';
+        
+        data.choices.forEach(c => {
+            const box = document.createElement('div');
+            box.className = 'choice-box';
+            
+            if (c.isSpecial) {
+                box.classList.add('special');
+                const hasItem = myInventory.includes(c.req);
+                const itemProfile = shopItems.find(i => i.id === c.req);
+                
+                if (!hasItem) {
+                    box.classList.add('locked');
+                    box.innerHTML = `<div><i class="fa-solid fa-lock lock-icon"></i><br><strong>${c.txt}</strong></div>
+                                     <div class="req-tag">[🔒 인벤토리에 ${itemProfile.name} 없음]</div>`;
+                    grid.appendChild(box);
+                    return;
+                }
+            }
+
+            box.innerHTML = `<div><strong>${c.txt}</strong></div>`;
+            box.onclick = () => selectChoice(c);
+            grid.appendChild(box);
+        });
+    }
+
+    function selectChoice(c) {
+        selectedLogs.push({ m: timeline[currentStep].month, feedback: c.res });
+        currentStep++;
+
+        if (currentStep < timeline.length) {
+            runGameLoop();
+        } else {
+            renderFinalReport();
+        }
+    }
+
+    function renderFinalReport() {
+        showScreen('screen-result');
+        renderInventoryRecap();
+        const display = document.getElementById('log-display');
+        selectedLogs.forEach(l => {
+            display.innerHTML += `<p style="margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;"><strong>${l.m}:</strong> ${l.feedback}</p>`;
+        });
+
+        let finalExp = 50, finalHarm = 50, finalMen = 100;
+        selectedLogs.forEach(l => {
+            if (l.feedback.includes("전문성+")) finalExp += 20;
+            if (l.feedback.includes("전문성-")) finalExp -= 15;
+            if (l.feedback.includes("평화+")) finalHarm += 25;
+            if (l.feedback.includes("평화-")) finalHarm -= 15;
+            if (l.feedback.includes("멘탈-")) finalMen -= 20;
+            if (l.feedback.includes("버프 발동")) finalMen += 10;
+        });
+
+        document.getElementById('b-expert').style.width = Math.min(finalExp, 100) + "%";
+        document.getElementById('b-harmony').style.width = Math.min(finalHarm, 100) + "%";
+        document.getElementById('b-mental').style.width = Math.max(finalMen, 10) + "%";
+
+        // 조건 검사 후 객체 매핑 처리
+        let activeKey = "master";
+        if (finalExp > 80) activeKey = "expert";
+        else if (finalHarm > 80) activeKey = "harmony";
+        else if (finalMen < 50) activeKey = "pioneer"; // 1안 적용 구역
+
+        const detail = archetypeDetails[activeKey];
+        document.getElementById('archetype-title-box').innerText = detail.title;
+        document.getElementById('fb-desc').innerText = detail.desc;
+        document.getElementById('fb-cheer').innerText = detail.cheer;
+        document.getElementById('fb-advice').innerText = detail.advice;
+    }
+
+    function downloadPng() {
+        html2canvas(document.getElementById('final-report')).then(canvas => {
+            const downloadLink = document.createElement('a');
+            downloadLink.download = 'my_mentoring_result.png';
+            downloadLink.href = canvas.toDataURL();
+            downloadLink.click();
+        });
+    }
+
+    window.onload = createShop;
+</script>
+</body>
+</html>
